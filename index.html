@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Portfolio admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+<!-- ============ auth screens ============ -->
+<div class="auth" id="authScreen" hidden>
+  <form class="auth-card" id="loginForm" novalidate>
+    <div class="auth-mark">y</div>
+    <h1>Portfolio admin</h1>
+    <p class="muted">Sign in to edit your website.</p>
+    <label>Email<input type="email" id="loginEmail" autocomplete="username" required></label>
+    <label>Password<input type="password" id="loginPassword" autocomplete="current-password" required></label>
+    <button class="btn primary wide" type="submit" id="loginBtn">Sign in</button>
+    <button class="link" type="button" id="forgotBtn">Forgot password?</button>
+    <p class="msg" id="loginMsg" role="alert"></p>
+  </form>
+  <form class="auth-card" id="resetForm" hidden novalidate>
+    <h1>Set a new password</h1>
+    <label>New password<input type="password" id="newPassword" autocomplete="new-password" minlength="10" required></label>
+    <button class="btn primary wide" type="submit">Save password</button>
+    <p class="msg" id="resetMsg" role="alert"></p>
+  </form>
+</div>
+
+<div class="auth" id="setupScreen" hidden>
+  <div class="auth-card wide-card">
+    <h1>Connect the backend first</h1>
+    <p>The dashboard needs your Supabase project. Open <code>js/config.js</code>, paste your
+      <b>Project URL</b> and <b>anon public key</b>, commit, and reload this page.</p>
+    <p class="muted">Step-by-step instructions are in <code>README.md</code>, section 2.</p>
+  </div>
+</div>
+
+<!-- ============ app ============ -->
+<div class="app" id="app" hidden>
+  <aside class="side" id="side">
+    <div class="side-top">
+      <span class="auth-mark sm">y</span>
+      <div><strong>Portfolio</strong><small id="whoami"></small></div>
+    </div>
+    <nav class="side-nav" id="sideNav" aria-label="Editor sections"></nav>
+    <div class="side-bottom">
+      <a class="btn ghost wide" id="viewSite" href="../" target="_blank" rel="noopener">View live site ↗</a>
+      <button class="btn ghost wide" id="logoutBtn">Sign out</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="bar">
+      <button class="btn ghost icon only-mobile" id="menuBtn" aria-label="Menu">☰</button>
+      <div class="bar-status"><span class="dot" id="statusDot"></span><span id="statusText">Loading…</span></div>
+      <div class="bar-actions">
+        <button class="btn" id="saveBtn" disabled>Save draft</button>
+        <button class="btn" id="previewBtn">Preview</button>
+        <button class="btn primary" id="publishBtn">Publish</button>
+      </div>
+    </header>
+    <div class="panel" id="panel" tabindex="-1"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog class="dlg" id="dlg">
+  <form method="dialog" class="dlg-inner" id="dlgForm">
+    <h2 id="dlgTitle"></h2>
+    <div id="dlgBody"></div>
+    <div class="dlg-actions" id="dlgActions"></div>
+  </form>
+</dialog>
+
+<script src="../js/config.js"></script>
+<script src="../js/icons.js"></script>
+<script src="../content/site.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="schema.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
